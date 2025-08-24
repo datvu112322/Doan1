@@ -1,0 +1,13 @@
+C:\Users\Admin\source\repos\DOAN1\DTO\bin\Release\DTO.dll.config
+C:\Users\Admin\source\repos\DOAN1\DTO\bin\Release\DTO.dll
+C:\Users\Admin\source\repos\DOAN1\DTO\bin\Release\DTO.pdb
+C:\Users\Admin\source\repos\DOAN1\DTO\bin\Release\EntityFramework.dll
+C:\Users\Admin\source\repos\DOAN1\DTO\bin\Release\EntityFramework.SqlServer.dll
+C:\Users\Admin\source\repos\DOAN1\DTO\bin\Release\Guna.UI2.dll
+C:\Users\Admin\source\repos\DOAN1\DTO\bin\Release\EntityFramework.xml
+C:\Users\Admin\source\repos\DOAN1\DTO\bin\Release\EntityFramework.SqlServer.xml
+C:\Users\Admin\source\repos\DOAN1\DTO\obj\Release\DTO.csproj.AssemblyReference.cache
+C:\Users\Admin\source\repos\DOAN1\DTO\obj\Release\DTO.csproj.CoreCompileInputs.cache
+C:\Users\Admin\source\repos\DOAN1\DTO\obj\Release\DTO.csproj.Up2Date
+C:\Users\Admin\source\repos\DOAN1\DTO\obj\Release\DTO.dll
+C:\Users\Admin\source\repos\DOAN1\DTO\obj\Release\DTO.pdb

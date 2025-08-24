@@ -1,0 +1,669 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="QLThuCungModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="ChiTietPhieuNhap">
+    <Key>
+      <PropertyRef Name="MaPhieuNhap" />
+      <PropertyRef Name="MaSanPham" />
+    </Key>
+    <Property Name="MaPhieuNhap" Type="String" MaxLength="20" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="MaSanPham" Type="String" MaxLength="20" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="MaNhaCungCap" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+    <Property Name="SoLuong" Type="Int32" Nullable="false" />
+    <Property Name="DonGiaNhap" Type="Double" Nullable="false" />
+    <NavigationProperty Name="NhaCungCap" Relationship="Self.FK__ChiTietPh__MaNha__6C190EBB" FromRole="ChiTietPhieuNhap" ToRole="NhaCungCap" />
+    <NavigationProperty Name="PhieuNhap" Relationship="Self.FK__ChiTietPh__MaPhi__6A30C649" FromRole="ChiTietPhieuNhap" ToRole="PhieuNhap" />
+    <NavigationProperty Name="SanPham" Relationship="Self.FK__ChiTietPh__MaSan__6B24EA82" FromRole="ChiTietPhieuNhap" ToRole="SanPham" />
+  </EntityType>
+  <EntityType Name="ChuNuoi">
+    <Key>
+      <PropertyRef Name="MaChuNuoi" />
+    </Key>
+    <Property Name="MaChuNuoi" Type="String" MaxLength="20" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="HoTen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="SoDienThoai" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="LoaiKhachHang" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="ThuCungs" Relationship="QLThuCungModel.FK__ThuCung__MaChuNu__52593CB8" FromRole="ChuNuoi" ToRole="ThuCung" />
+    <NavigationProperty Name="HoaDons" Relationship="QLThuCungModel.FK__HoaDon__MaChuNuo__70DDC3D8" FromRole="ChuNuoi" ToRole="HoaDon" />
+  </EntityType>
+  <EntityType Name="DichVu">
+    <Key>
+      <PropertyRef Name="MaDichVu" />
+    </Key>
+    <Property Name="MaDichVu" Type="String" MaxLength="20" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="TenDichVu" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="MoTa" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="GiaTien" Type="Double" Nullable="false" />
+    <Property Name="MaLoaiDichVu" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+    <NavigationProperty Name="LoaiDichVu" Relationship="Self.FK__DichVu__MaLoaiDi__5812160E" FromRole="DichVu" ToRole="LoaiDichVu" />
+    <NavigationProperty Name="DichVuDats" Relationship="Self.FK__DichVuDat__MaDic__5BE2A6F2" FromRole="DichVu" ToRole="DichVuDat" />
+  </EntityType>
+  <EntityType Name="DichVuDat">
+    <Key>
+      <PropertyRef Name="MaDichVuDat" />
+    </Key>
+    <Property Name="MaDichVuDat" Type="String" MaxLength="20" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="MaDichVu" Type="String" MaxLength="20" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="MaThuCung" Type="String" MaxLength="20" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="NgayDat" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="TrangThai" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="DichVu" Relationship="Self.FK__DichVuDat__MaDic__5BE2A6F2" FromRole="DichVuDat" ToRole="DichVu" />
+    <NavigationProperty Name="ThuCung" Relationship="QLThuCungModel.FK__DichVuDat__MaThu__5CD6CB2B" FromRole="DichVuDat" ToRole="ThuCung" />
+    <NavigationProperty Name="ChiTietHoaDons" Relationship="QLThuCungModel.FK__ChiTietHo__MaDic__339FAB6E" FromRole="DichVuDat" ToRole="ChiTietHoaDon" />
+  </EntityType>
+  <EntityType Name="LoaiDichVu">
+    <Key>
+      <PropertyRef Name="MaLoaiDichVu" />
+    </Key>
+    <Property Name="MaLoaiDichVu" Type="String" MaxLength="20" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="TenLoai" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="DichVus" Relationship="Self.FK__DichVu__MaLoaiDi__5812160E" FromRole="LoaiDichVu" ToRole="DichVu" />
+  </EntityType>
+  <EntityType Name="LoaiSanPham">
+    <Key>
+      <PropertyRef Name="MaLoaiSanPham" />
+    </Key>
+    <Property Name="MaLoaiSanPham" Type="String" MaxLength="20" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="TenLoai" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="MoTa" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="SanPhams" Relationship="Self.FK__SanPham__MaLoaiS__628FA481" FromRole="LoaiSanPham" ToRole="SanPham" />
+  </EntityType>
+  <EntityType Name="NhaCungCap">
+    <Key>
+      <PropertyRef Name="MaNhaCungCap" />
+    </Key>
+    <Property Name="MaNhaCungCap" Type="String" MaxLength="20" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="TenNhaCungCap" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DiaChi" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="SoDienThoai" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="ChiTietPhieuNhaps" Relationship="Self.FK__ChiTietPh__MaNha__6C190EBB" FromRole="NhaCungCap" ToRole="ChiTietPhieuNhap" />
+  </EntityType>
+  <EntityType Name="NhanVien">
+    <Key>
+      <PropertyRef Name="MaNhanVien" />
+    </Key>
+    <Property Name="MaNhanVien" Type="String" MaxLength="20" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="HoTen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="GioiTinh" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="NgaySinh" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="SoDienThoai" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="DiaChi" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="PhieuNhaps" Relationship="Self.FK__PhieuNhap__MaNha__6754599E" FromRole="NhanVien" ToRole="PhieuNhap" />
+    <NavigationProperty Name="HoaDons" Relationship="QLThuCungModel.FK__HoaDon__MaNhanVi__6FE99F9F" FromRole="NhanVien" ToRole="HoaDon" />
+  </EntityType>
+  <EntityType Name="PhieuNhap">
+    <Key>
+      <PropertyRef Name="MaPhieuNhap" />
+    </Key>
+    <Property Name="MaPhieuNhap" Type="String" MaxLength="20" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="NgayNhap" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="MaNhanVien" Type="String" MaxLength="20" FixedLength="true" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="ChiTietPhieuNhaps" Relationship="Self.FK__ChiTietPh__MaPhi__6A30C649" FromRole="PhieuNhap" ToRole="ChiTietPhieuNhap" />
+    <NavigationProperty Name="NhanVien" Relationship="Self.FK__PhieuNhap__MaNha__6754599E" FromRole="PhieuNhap" ToRole="NhanVien" />
+  </EntityType>
+  <EntityType Name="SanPham">
+    <Key>
+      <PropertyRef Name="MaSanPham" />
+    </Key>
+    <Property Name="MaSanPham" Type="String" MaxLength="20" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="MaLoaiSanPham" Type="String" MaxLength="20" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="TenSanPham" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DonViTinh" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DonGia" Type="Double" Nullable="false" />
+    <Property Name="HanSuDung" Type="DateTime" Precision="0" />
+    <Property Name="SoLuongTon" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="ChiTietPhieuNhaps" Relationship="Self.FK__ChiTietPh__MaSan__6B24EA82" FromRole="SanPham" ToRole="ChiTietPhieuNhap" />
+    <NavigationProperty Name="LoaiSanPham" Relationship="Self.FK__SanPham__MaLoaiS__628FA481" FromRole="SanPham" ToRole="LoaiSanPham" />
+    <Property Name="TrangThai" Type="Int32" />
+    <NavigationProperty Name="ChiTietHoaDons" Relationship="QLThuCungModel.FK__ChiTietHo__MaSan__32AB8735" FromRole="SanPham" ToRole="ChiTietHoaDon" />
+  </EntityType>
+  <EntityType Name="sysdiagram">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <EntityType Name="TaiKhoan">
+    <Key>
+      <PropertyRef Name="TenDangNhap" />
+    </Key>
+    <Property Name="TenDangNhap" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MatKhau" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="VaiTro" Type="Int32" Nullable="false" />
+  </EntityType>
+  <Association Name="FK__ChiTietPh__MaNha__6C190EBB">
+    <End Role="NhaCungCap" Type="Self.NhaCungCap" Multiplicity="0..1" />
+    <End Role="ChiTietPhieuNhap" Type="Self.ChiTietPhieuNhap" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NhaCungCap">
+        <PropertyRef Name="MaNhaCungCap" />
+      </Principal>
+      <Dependent Role="ChiTietPhieuNhap">
+        <PropertyRef Name="MaNhaCungCap" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ChiTietPh__MaPhi__6A30C649">
+    <End Role="PhieuNhap" Type="Self.PhieuNhap" Multiplicity="1" />
+    <End Role="ChiTietPhieuNhap" Type="Self.ChiTietPhieuNhap" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PhieuNhap">
+        <PropertyRef Name="MaPhieuNhap" />
+      </Principal>
+      <Dependent Role="ChiTietPhieuNhap">
+        <PropertyRef Name="MaPhieuNhap" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ChiTietPh__MaSan__6B24EA82">
+    <End Role="SanPham" Type="Self.SanPham" Multiplicity="1" />
+    <End Role="ChiTietPhieuNhap" Type="Self.ChiTietPhieuNhap" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SanPham">
+        <PropertyRef Name="MaSanPham" />
+      </Principal>
+      <Dependent Role="ChiTietPhieuNhap">
+        <PropertyRef Name="MaSanPham" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__DichVu__MaLoaiDi__5812160E">
+    <End Role="LoaiDichVu" Type="Self.LoaiDichVu" Multiplicity="0..1" />
+    <End Role="DichVu" Type="Self.DichVu" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LoaiDichVu">
+        <PropertyRef Name="MaLoaiDichVu" />
+      </Principal>
+      <Dependent Role="DichVu">
+        <PropertyRef Name="MaLoaiDichVu" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__DichVuDat__MaDic__5BE2A6F2">
+    <End Role="DichVu" Type="Self.DichVu" Multiplicity="1" />
+    <End Role="DichVuDat" Type="Self.DichVuDat" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DichVu">
+        <PropertyRef Name="MaDichVu" />
+      </Principal>
+      <Dependent Role="DichVuDat">
+        <PropertyRef Name="MaDichVu" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SanPham__MaLoaiS__628FA481">
+    <End Role="LoaiSanPham" Type="Self.LoaiSanPham" Multiplicity="1" />
+    <End Role="SanPham" Type="Self.SanPham" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LoaiSanPham">
+        <PropertyRef Name="MaLoaiSanPham" />
+      </Principal>
+      <Dependent Role="SanPham">
+        <PropertyRef Name="MaLoaiSanPham" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__PhieuNhap__MaNha__6754599E">
+    <End Role="NhanVien" Type="Self.NhanVien" Multiplicity="1" />
+    <End Role="PhieuNhap" Type="Self.PhieuNhap" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NhanVien">
+        <PropertyRef Name="MaNhanVien" />
+      </Principal>
+      <Dependent Role="PhieuNhap">
+        <PropertyRef Name="MaNhanVien" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="QLThuCungEntities1" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="ChiTietPhieuNhaps" EntityType="Self.ChiTietPhieuNhap" />
+    <EntitySet Name="ChuNuois" EntityType="Self.ChuNuoi" />
+    <EntitySet Name="DichVus" EntityType="Self.DichVu" />
+    <EntitySet Name="DichVuDats" EntityType="Self.DichVuDat" />
+    <EntitySet Name="LoaiDichVus" EntityType="Self.LoaiDichVu" />
+    <EntitySet Name="LoaiSanPhams" EntityType="Self.LoaiSanPham" />
+    <EntitySet Name="NhaCungCaps" EntityType="Self.NhaCungCap" />
+    <EntitySet Name="NhanViens" EntityType="Self.NhanVien" />
+    <EntitySet Name="PhieuNhaps" EntityType="Self.PhieuNhap" />
+    <EntitySet Name="SanPhams" EntityType="Self.SanPham" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagram" />
+    <EntitySet Name="TaiKhoans" EntityType="Self.TaiKhoan" />
+    <AssociationSet Name="FK__ChiTietPh__MaNha__6C190EBB" Association="Self.FK__ChiTietPh__MaNha__6C190EBB">
+      <End Role="NhaCungCap" EntitySet="NhaCungCaps" />
+      <End Role="ChiTietPhieuNhap" EntitySet="ChiTietPhieuNhaps" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ChiTietPh__MaPhi__6A30C649" Association="Self.FK__ChiTietPh__MaPhi__6A30C649">
+      <End Role="PhieuNhap" EntitySet="PhieuNhaps" />
+      <End Role="ChiTietPhieuNhap" EntitySet="ChiTietPhieuNhaps" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ChiTietPh__MaSan__6B24EA82" Association="Self.FK__ChiTietPh__MaSan__6B24EA82">
+      <End Role="SanPham" EntitySet="SanPhams" />
+      <End Role="ChiTietPhieuNhap" EntitySet="ChiTietPhieuNhaps" />
+    </AssociationSet>
+    <AssociationSet Name="FK__DichVu__MaLoaiDi__5812160E" Association="Self.FK__DichVu__MaLoaiDi__5812160E">
+      <End Role="LoaiDichVu" EntitySet="LoaiDichVus" />
+      <End Role="DichVu" EntitySet="DichVus" />
+    </AssociationSet>
+    <AssociationSet Name="FK__DichVuDat__MaDic__5BE2A6F2" Association="Self.FK__DichVuDat__MaDic__5BE2A6F2">
+      <End Role="DichVu" EntitySet="DichVus" />
+      <End Role="DichVuDat" EntitySet="DichVuDats" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SanPham__MaLoaiS__628FA481" Association="Self.FK__SanPham__MaLoaiS__628FA481">
+      <End Role="LoaiSanPham" EntitySet="LoaiSanPhams" />
+      <End Role="SanPham" EntitySet="SanPhams" />
+    </AssociationSet>
+    <AssociationSet Name="FK__PhieuNhap__MaNha__6754599E" Association="Self.FK__PhieuNhap__MaNha__6754599E">
+      <End Role="NhanVien" EntitySet="NhanViens" />
+      <End Role="PhieuNhap" EntitySet="PhieuNhaps" />
+    </AssociationSet>
+    <FunctionImport Name="sp_alterdiagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+      <Parameter Name="version" Mode="In" Type="Int32" />
+      <Parameter Name="definition" Mode="In" Type="Binary" />
+    </FunctionImport>
+    <FunctionImport Name="sp_creatediagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+      <Parameter Name="version" Mode="In" Type="Int32" />
+      <Parameter Name="definition" Mode="In" Type="Binary" />
+    </FunctionImport>
+    <FunctionImport Name="sp_dropdiagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_helpdiagramdefinition" ReturnType="Collection(QLThuCungModel.sp_helpdiagramdefinition_Result)">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_helpdiagrams" ReturnType="Collection(QLThuCungModel.sp_helpdiagrams_Result)">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_renamediagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+      <Parameter Name="new_diagramname" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_upgraddiagrams" />
+    <FunctionImport Name="GetNextEmployeeCode" ReturnType="Collection(String)" />
+    <FunctionImport Name="CreateProductCode" ReturnType="Collection(String)">
+      <Parameter Name="TenSanPham" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_GetSanPhamWithLoai" ReturnType="Collection(QLThuCungModel.sp_GetSanPhamWithLoai_Result)" />
+    <FunctionImport Name="sp_SearchProduct" ReturnType="Collection(QLThuCungModel.sp_SearchProduct_Result)">
+      <Parameter Name="Keyword" Mode="In" Type="String" />
+    </FunctionImport>
+    <EntitySet Name="LoaiThuCungs" EntityType="QLThuCungModel.LoaiThuCung" />
+    <FunctionImport Name="CreatePetCode" ReturnType="Collection(String)">
+      <Parameter Name="TenThuCung" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_GetThuCungWithTenLoai" ReturnType="Collection(QLThuCungModel.sp_GetThuCungWithTenLoai_Result)" />
+    <FunctionImport Name="sp_CreatePetCode" ReturnType="Collection(String)">
+      <Parameter Name="TenThuCung" Mode="In" Type="String" />
+    </FunctionImport>
+    <EntitySet Name="ThuCungs" EntityType="QLThuCungModel.ThuCung" />
+    <AssociationSet Name="FK__ThuCung__MaChuNu__52593CB8" Association="QLThuCungModel.FK__ThuCung__MaChuNu__52593CB8">
+      <End Role="ChuNuoi" EntitySet="ChuNuois" />
+      <End Role="ThuCung" EntitySet="ThuCungs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__DichVuDat__MaThu__5CD6CB2B" Association="QLThuCungModel.FK__DichVuDat__MaThu__5CD6CB2B">
+      <End Role="ThuCung" EntitySet="ThuCungs" />
+      <End Role="DichVuDat" EntitySet="DichVuDats" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ThuCung__MaLoaiT__534D60F1" Association="QLThuCungModel.FK__ThuCung__MaLoaiT__534D60F1">
+      <End Role="LoaiThuCung" EntitySet="LoaiThuCungs" />
+      <End Role="ThuCung" EntitySet="ThuCungs" />
+    </AssociationSet>
+    <FunctionImport Name="sp_SearchPet" ReturnType="Collection(QLThuCungModel.sp_SearchPet_Result)">
+      <Parameter Name="Keyword" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_CreateOwnerID" ReturnType="Collection(String)" />
+    <FunctionImport Name="sp_CreateServiceID" ReturnType="Collection(String)" />
+    <FunctionImport Name="sp_GetAllDichVuWithLoai" ReturnType="Collection(QLThuCungModel.sp_GetAllDichVuWithLoai_Result)" />
+    <FunctionImport Name="sp_SearchDichVuByTen" ReturnType="Collection(QLThuCungModel.sp_SearchDichVuByTen_Result)">
+      <Parameter Name="Keyword" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_CreateServiceOrdeID" ReturnType="Collection(String)" />
+    <FunctionImport Name="sp_GetDichVuByLoai" ReturnType="Collection(QLThuCungModel.sp_GetDichVuByLoai_Result)">
+      <Parameter Name="MaLoaiDichVu" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_GetChiTietDichVuDat" ReturnType="Collection(QLThuCungModel.sp_GetChiTietDichVuDat_Result)">
+      <Parameter Name="MaChuNuoi" Mode="In" Type="String" />
+      <Parameter Name="NgayDat" Mode="In" Type="DateTime" />
+      <Parameter Name="TimKiem" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_GetSanPhamByLoai" ReturnType="Collection(QLThuCungModel.sp_GetSanPhamByLoai_Result)">
+      <Parameter Name="MaLoaiSanPham" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_CreatePromotionID" ReturnType="Collection(String)" />
+    <EntitySet Name="KhuyenMais" EntityType="QLThuCungModel.KhuyenMai" />
+    <EntitySet Name="ChiTietHoaDons" EntityType="QLThuCungModel.ChiTietHoaDon" />
+    <AssociationSet Name="FK__ChiTietHo__MaDic__339FAB6E" Association="QLThuCungModel.FK__ChiTietHo__MaDic__339FAB6E">
+      <End Role="DichVuDat" EntitySet="DichVuDats" />
+      <End Role="ChiTietHoaDon" EntitySet="ChiTietHoaDons" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ChiTietHo__MaSan__32AB8735" Association="QLThuCungModel.FK__ChiTietHo__MaSan__32AB8735">
+      <End Role="SanPham" EntitySet="SanPhams" />
+      <End Role="ChiTietHoaDon" EntitySet="ChiTietHoaDons" />
+    </AssociationSet>
+    <EntitySet Name="HoaDons" EntityType="QLThuCungModel.HoaDon" />
+    <AssociationSet Name="FK__ChiTietHo__MaHoa__31B762FC" Association="QLThuCungModel.FK__ChiTietHo__MaHoa__31B762FC">
+      <End Role="HoaDon" EntitySet="HoaDons" />
+      <End Role="ChiTietHoaDon" EntitySet="ChiTietHoaDons" />
+    </AssociationSet>
+    <AssociationSet Name="FK__HoaDon__MaChuNuo__70DDC3D8" Association="QLThuCungModel.FK__HoaDon__MaChuNuo__70DDC3D8">
+      <End Role="ChuNuoi" EntitySet="ChuNuois" />
+      <End Role="HoaDon" EntitySet="HoaDons" />
+    </AssociationSet>
+    <AssociationSet Name="FK__HoaDon__MaNhanVi__6FE99F9F" Association="QLThuCungModel.FK__HoaDon__MaNhanVi__6FE99F9F">
+      <End Role="NhanVien" EntitySet="NhanViens" />
+      <End Role="HoaDon" EntitySet="HoaDons" />
+    </AssociationSet>
+    <AssociationSet Name="FK_HoaDon_KhuyenMai" Association="QLThuCungModel.FK_HoaDon_KhuyenMai">
+      <End Role="KhuyenMai" EntitySet="KhuyenMais" />
+      <End Role="HoaDon" EntitySet="HoaDons" />
+    </AssociationSet>
+    <FunctionImport Name="sp_CreateSupplierID" ReturnType="Collection(String)" />
+    <FunctionImport Name="sp_ThongKeDoanhThu" ReturnType="Collection(QLThuCungModel.sp_ThongKeDoanhThu_Result)">
+      <Parameter Name="FromDate" Mode="In" Type="DateTime" />
+      <Parameter Name="ToDate" Mode="In" Type="DateTime" />
+      <Parameter Name="Kieu" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_ThongKeNhapHang" ReturnType="Collection(QLThuCungModel.sp_ThongKeNhapHang_Result)">
+      <Parameter Name="FromDate" Mode="In" Type="DateTime" />
+      <Parameter Name="ToDate" Mode="In" Type="DateTime" />
+      <Parameter Name="Kieu" Mode="In" Type="String" />
+    </FunctionImport>
+  </EntityContainer>
+  <ComplexType Name="sp_helpdiagramdefinition_Result">
+    <Property Type="Int32" Name="version" Nullable="true" />
+    <Property Type="Binary" Name="definition" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="sp_helpdiagrams_Result">
+    <Property Type="String" Name="Database" Nullable="true" MaxLength="128" />
+    <Property Type="String" Name="Name" Nullable="false" MaxLength="128" />
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="String" Name="Owner" Nullable="true" MaxLength="128" />
+    <Property Type="Int32" Name="OwnerID" Nullable="false" />
+  </ComplexType>
+  <ComplexType Name="sp_GetSanPhamWithLoai_Result">
+    <Property Type="String" Name="MaSanPham" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="TenSanPham" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="TenLoai" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="MoTaLoai" Nullable="true" MaxLength="255" />
+    <Property Type="String" Name="DonViTinh" Nullable="false" MaxLength="50" />
+    <Property Type="Double" Name="DonGia" Nullable="false" />
+    <Property Type="DateTime" Name="HanSuDung" Nullable="true" />
+    <Property Type="Int32" Name="SoLuongTon" Nullable="false" />
+  </ComplexType>
+  <ComplexType Name="sp_SearchProduct_Result">
+    <Property Type="String" Name="MaSanPham" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="TenSanPham" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="TenLoai" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="MoTaLoai" Nullable="true" MaxLength="255" />
+    <Property Type="String" Name="DonViTinh" Nullable="false" MaxLength="50" />
+    <Property Type="Double" Name="DonGia" Nullable="false" />
+    <Property Type="DateTime" Name="HanSuDung" Nullable="true" />
+    <Property Type="Int32" Name="SoLuongTon" Nullable="false" />
+  </ComplexType>
+  <EntityType Name="LoaiThuCung">
+    <Key>
+      <PropertyRef Name="MaLoaiThuCung" />
+    </Key>
+    <Property Name="MaLoaiThuCung" Type="String" Nullable="false" MaxLength="20" FixedLength="true" Unicode="false" />
+    <Property Name="TenLoai" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="ThuCungs" Relationship="QLThuCungModel.FK__ThuCung__MaLoaiT__534D60F1" FromRole="LoaiThuCung" ToRole="ThuCung" />
+  </EntityType>
+  <ComplexType Name="sp_GetThuCungWithTenLoai_Result">
+    <Property Type="String" Name="MaThuCung" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="TenThuCung" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="MaLoaiThuCung" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="TenLoai" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="Giong" Nullable="false" MaxLength="50" />
+    <Property Type="DateTime" Name="NgaySinh" Nullable="true" />
+    <Property Type="String" Name="GioiTinh" Nullable="false" MaxLength="10" />
+    <Property Type="String" Name="MauSac" Nullable="true" MaxLength="30" />
+    <Property Type="Double" Name="CanNang" Nullable="true" />
+    <Property Type="String" Name="AnhDaiDien" Nullable="false" />
+    <Property Type="String" Name="MaChuNuoi" Nullable="true" MaxLength="20" />
+  </ComplexType>
+  <EntityType Name="ThuCung">
+    <Key>
+      <PropertyRef Name="MaThuCung" />
+    </Key>
+    <Property Name="MaThuCung" Type="String" Nullable="false" MaxLength="20" FixedLength="true" Unicode="false" />
+    <Property Name="TenThuCung" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="MaLoaiThuCung" Type="String" Nullable="false" MaxLength="20" FixedLength="true" Unicode="false" />
+    <Property Name="Giong" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="NgaySinh" Type="DateTime" Precision="0" />
+    <Property Name="GioiTinh" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="MauSac" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+    <Property Name="CanNang" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+    <Property Name="AnhDaiDien" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="MaChuNuoi" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+    <NavigationProperty Name="ChuNuoi" Relationship="QLThuCungModel.FK__ThuCung__MaChuNu__52593CB8" FromRole="ThuCung" ToRole="ChuNuoi" />
+    <NavigationProperty Name="DichVuDats" Relationship="QLThuCungModel.FK__DichVuDat__MaThu__5CD6CB2B" FromRole="ThuCung" ToRole="DichVuDat" />
+    <NavigationProperty Name="LoaiThuCung" Relationship="QLThuCungModel.FK__ThuCung__MaLoaiT__534D60F1" FromRole="ThuCung" ToRole="LoaiThuCung" />
+  </EntityType>
+  <Association Name="FK__ThuCung__MaChuNu__52593CB8">
+    <End Type="QLThuCungModel.ChuNuoi" Role="ChuNuoi" Multiplicity="0..1" />
+    <End Type="QLThuCungModel.ThuCung" Role="ThuCung" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ChuNuoi">
+        <PropertyRef Name="MaChuNuoi" />
+      </Principal>
+      <Dependent Role="ThuCung">
+        <PropertyRef Name="MaChuNuoi" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__DichVuDat__MaThu__5CD6CB2B">
+    <End Type="QLThuCungModel.ThuCung" Role="ThuCung" Multiplicity="1" />
+    <End Type="QLThuCungModel.DichVuDat" Role="DichVuDat" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ThuCung">
+        <PropertyRef Name="MaThuCung" />
+      </Principal>
+      <Dependent Role="DichVuDat">
+        <PropertyRef Name="MaThuCung" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ThuCung__MaLoaiT__534D60F1">
+    <End Type="QLThuCungModel.LoaiThuCung" Role="LoaiThuCung" Multiplicity="1" />
+    <End Type="QLThuCungModel.ThuCung" Role="ThuCung" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LoaiThuCung">
+        <PropertyRef Name="MaLoaiThuCung" />
+      </Principal>
+      <Dependent Role="ThuCung">
+        <PropertyRef Name="MaLoaiThuCung" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <ComplexType Name="sp_SearchPet_Result">
+    <Property Type="String" Name="MaThuCung" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="TenThuCung" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="MaLoaiThuCung" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="TenLoai" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="Giong" Nullable="false" MaxLength="50" />
+    <Property Type="DateTime" Name="NgaySinh" Nullable="true" />
+    <Property Type="String" Name="GioiTinh" Nullable="false" MaxLength="10" />
+    <Property Type="String" Name="MauSac" Nullable="true" MaxLength="30" />
+    <Property Type="String" Name="CanNang" Nullable="true" MaxLength="30" />
+    <Property Type="String" Name="AnhDaiDien" Nullable="false" />
+    <Property Type="String" Name="MaChuNuoi" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="TenChuNuoi" Nullable="false" MaxLength="100" />
+  </ComplexType>
+  <ComplexType Name="sp_GetAllDichVuWithLoai_Result">
+    <Property Type="String" Name="MaDichVu" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="TenDichVu" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="MoTa" Nullable="true" MaxLength="255" />
+    <Property Type="Double" Name="GiaTien" Nullable="false" />
+    <Property Type="String" Name="TenLoai" Nullable="true" MaxLength="100" />
+  </ComplexType>
+  <ComplexType Name="sp_SearchDichVuByTen_Result">
+    <Property Type="String" Name="MaDichVu" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="TenDichVu" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="MoTa" Nullable="true" MaxLength="255" />
+    <Property Type="Double" Name="GiaTien" Nullable="false" />
+    <Property Type="String" Name="TenLoai" Nullable="true" MaxLength="100" />
+  </ComplexType>
+  <ComplexType Name="sp_GetDichVuByLoai_Result">
+    <Property Type="String" Name="MaDichVu" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="TenDichVu" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="MoTa" Nullable="true" MaxLength="255" />
+    <Property Type="Double" Name="GiaTien" Nullable="false" />
+    <Property Type="String" Name="TenLoai" Nullable="false" MaxLength="100" />
+  </ComplexType>
+  <ComplexType Name="sp_GetChiTietDichVuDat_Result">
+    <Property Type="String" Name="MaDichVuDat" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="TenDichVu" Nullable="false" MaxLength="100" />
+    <Property Type="Double" Name="GiaTien" Nullable="false" />
+    <Property Type="String" Name="TenLoai" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="TenThuCung" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="HoTen" Nullable="false" MaxLength="100" />
+    <Property Type="DateTime" Name="NgayDat" Nullable="false" />
+    <Property Type="Int32" Name="TrangThai" Nullable="false" />
+  </ComplexType>
+  <ComplexType Name="sp_GetSanPhamByLoai_Result">
+    <Property Type="String" Name="MaSanPham" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="TenSanPham" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="TenLoai" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="MoTaLoai" Nullable="true" MaxLength="255" />
+    <Property Type="String" Name="DonViTinh" Nullable="false" MaxLength="50" />
+    <Property Type="Double" Name="DonGia" Nullable="false" />
+    <Property Type="DateTime" Name="HanSuDung" Nullable="true" />
+    <Property Type="Int32" Name="SoLuongTon" Nullable="false" />
+  </ComplexType>
+  <EntityType Name="KhuyenMai">
+    <Key>
+      <PropertyRef Name="MaKhuyenMai" />
+    </Key>
+    <Property Name="MaKhuyenMai" Type="String" Nullable="false" MaxLength="20" FixedLength="true" Unicode="false" />
+    <Property Name="MoTa" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="PhanTramKhuyenMai" Type="Double" Nullable="false" />
+    <Property Name="NgayBatDau" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="NgayKetThuc" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="NgayTao" Type="DateTime" Nullable="false" Precision="3" />
+    <NavigationProperty Name="HoaDons" Relationship="QLThuCungModel.FK_HoaDon_KhuyenMai" FromRole="KhuyenMai" ToRole="HoaDon" />
+  </EntityType>
+  <EntityType Name="ChiTietHoaDon">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MaHoaDon" Type="String" Nullable="false" MaxLength="20" FixedLength="true" Unicode="false" />
+    <Property Name="MaSanPham" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+    <Property Name="MaDichVuDat" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+    <Property Name="Loai" Type="Int32" Nullable="false" />
+    <Property Name="SoLuong" Type="Int32" Nullable="false" />
+    <Property Name="DonGia" Type="Double" Nullable="false" />
+    <NavigationProperty Name="DichVuDat" Relationship="QLThuCungModel.FK__ChiTietHo__MaDic__339FAB6E" FromRole="ChiTietHoaDon" ToRole="DichVuDat" />
+    <NavigationProperty Name="SanPham" Relationship="QLThuCungModel.FK__ChiTietHo__MaSan__32AB8735" FromRole="ChiTietHoaDon" ToRole="SanPham" />
+    <NavigationProperty Name="HoaDon" Relationship="QLThuCungModel.FK__ChiTietHo__MaHoa__31B762FC" FromRole="ChiTietHoaDon" ToRole="HoaDon" />
+  </EntityType>
+  <Association Name="FK__ChiTietHo__MaDic__339FAB6E">
+    <End Type="QLThuCungModel.DichVuDat" Role="DichVuDat" Multiplicity="0..1" />
+    <End Type="QLThuCungModel.ChiTietHoaDon" Role="ChiTietHoaDon" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DichVuDat">
+        <PropertyRef Name="MaDichVuDat" />
+      </Principal>
+      <Dependent Role="ChiTietHoaDon">
+        <PropertyRef Name="MaDichVuDat" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ChiTietHo__MaSan__32AB8735">
+    <End Type="QLThuCungModel.SanPham" Role="SanPham" Multiplicity="0..1" />
+    <End Type="QLThuCungModel.ChiTietHoaDon" Role="ChiTietHoaDon" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SanPham">
+        <PropertyRef Name="MaSanPham" />
+      </Principal>
+      <Dependent Role="ChiTietHoaDon">
+        <PropertyRef Name="MaSanPham" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="HoaDon">
+    <Key>
+      <PropertyRef Name="MaHoaDon" />
+    </Key>
+    <Property Name="MaHoaDon" Type="String" Nullable="false" MaxLength="20" FixedLength="true" Unicode="false" />
+    <Property Name="NgayLap" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="MaNhanVien" Type="String" Nullable="false" MaxLength="20" FixedLength="true" Unicode="false" />
+    <Property Name="MaChuNuoi" Type="String" Nullable="false" MaxLength="20" FixedLength="true" Unicode="false" />
+    <Property Name="ThanhTien" Type="Double" Nullable="false" />
+    <Property Name="TrangThaiThanhToan" Type="Int32" Nullable="false" />
+    <Property Name="MaKhuyenMai" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+    <NavigationProperty Name="ChiTietHoaDons" Relationship="QLThuCungModel.FK__ChiTietHo__MaHoa__31B762FC" FromRole="HoaDon" ToRole="ChiTietHoaDon" />
+    <NavigationProperty Name="ChuNuoi" Relationship="QLThuCungModel.FK__HoaDon__MaChuNuo__70DDC3D8" FromRole="HoaDon" ToRole="ChuNuoi" />
+    <NavigationProperty Name="NhanVien" Relationship="QLThuCungModel.FK__HoaDon__MaNhanVi__6FE99F9F" FromRole="HoaDon" ToRole="NhanVien" />
+    <NavigationProperty Name="KhuyenMai" Relationship="QLThuCungModel.FK_HoaDon_KhuyenMai" FromRole="HoaDon" ToRole="KhuyenMai" />
+  </EntityType>
+  <Association Name="FK__ChiTietHo__MaHoa__31B762FC">
+    <End Type="QLThuCungModel.HoaDon" Role="HoaDon" Multiplicity="1" />
+    <End Type="QLThuCungModel.ChiTietHoaDon" Role="ChiTietHoaDon" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="HoaDon">
+        <PropertyRef Name="MaHoaDon" />
+      </Principal>
+      <Dependent Role="ChiTietHoaDon">
+        <PropertyRef Name="MaHoaDon" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__HoaDon__MaChuNuo__70DDC3D8">
+    <End Type="QLThuCungModel.ChuNuoi" Role="ChuNuoi" Multiplicity="1" />
+    <End Type="QLThuCungModel.HoaDon" Role="HoaDon" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ChuNuoi">
+        <PropertyRef Name="MaChuNuoi" />
+      </Principal>
+      <Dependent Role="HoaDon">
+        <PropertyRef Name="MaChuNuoi" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__HoaDon__MaNhanVi__6FE99F9F">
+    <End Type="QLThuCungModel.NhanVien" Role="NhanVien" Multiplicity="1" />
+    <End Type="QLThuCungModel.HoaDon" Role="HoaDon" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NhanVien">
+        <PropertyRef Name="MaNhanVien" />
+      </Principal>
+      <Dependent Role="HoaDon">
+        <PropertyRef Name="MaNhanVien" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_HoaDon_KhuyenMai">
+    <End Type="QLThuCungModel.KhuyenMai" Role="KhuyenMai" Multiplicity="0..1" />
+    <End Type="QLThuCungModel.HoaDon" Role="HoaDon" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KhuyenMai">
+        <PropertyRef Name="MaKhuyenMai" />
+      </Principal>
+      <Dependent Role="HoaDon">
+        <PropertyRef Name="MaKhuyenMai" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <ComplexType Name="sp_ThongKeDoanhThu_Result">
+    <Property Type="String" Name="NhomThoiGian" Nullable="true" MaxLength="10" />
+    <Property Type="Double" Name="TongTien" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="sp_ThongKeNhapHang_Result">
+    <Property Type="String" Name="NhomThoiGian" Nullable="true" MaxLength="10" />
+    <Property Type="Double" Name="TongTien" Nullable="true" />
+  </ComplexType>
+</Schema>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="07b96163479949cebabd9d813e3fc126" Name="Diagram1" ZoomLevel="94">
+        <EntityTypeShape EntityType="QLThuCungModel.ChiTietPhieuNhap" Width="1.5" PointX="8.25" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLThuCungModel.ChuNuoi" Width="1.5" PointX="0.75" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLThuCungModel.DichVu" Width="1.5" PointX="6" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLThuCungModel.DichVuDat" Width="1.5" PointX="8.25" PointY="2" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLThuCungModel.LoaiDichVu" Width="1.5" PointX="3.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLThuCungModel.LoaiSanPham" Width="1.5" PointX="3.75" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLThuCungModel.NhaCungCap" Width="1.5" PointX="6" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLThuCungModel.NhanVien" Width="1.5" PointX="0.75" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLThuCungModel.PhieuNhap" Width="1.5" PointX="3" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLThuCungModel.SanPham" Width="1.5" PointX="6" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLThuCungModel.sysdiagram" Width="1.5" PointX="10.75" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLThuCungModel.TaiKhoan" Width="1.5" PointX="0.75" PointY="12.125" IsExpanded="true" />
+        <AssociationConnector Association="QLThuCungModel.FK__ChiTietPh__MaNha__6C190EBB" ManuallyRouted="false" />
+        <AssociationConnector Association="QLThuCungModel.FK__ChiTietPh__MaPhi__6A30C649" ManuallyRouted="false" />
+        <AssociationConnector Association="QLThuCungModel.FK__ChiTietPh__MaSan__6B24EA82" ManuallyRouted="false" />
+        <AssociationConnector Association="QLThuCungModel.FK__DichVu__MaLoaiDi__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="QLThuCungModel.FK__DichVuDat__MaDic__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="QLThuCungModel.FK__SanPham__MaLoaiS__628FA481" ManuallyRouted="false" />
+        <AssociationConnector Association="QLThuCungModel.FK__PhieuNhap__MaNha__6754599E" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="QLThuCungModel.LoaiThuCung" Width="1.5" PointX="10.375" PointY="5.875" />
+        <EntityTypeShape EntityType="QLThuCungModel.ThuCung" Width="1.5" PointX="12.625" PointY="5.5" />
+        <AssociationConnector Association="QLThuCungModel.FK__ThuCung__MaChuNu__52593CB8" />
+        <AssociationConnector Association="QLThuCungModel.FK__DichVuDat__MaThu__5CD6CB2B" />
+        <AssociationConnector Association="QLThuCungModel.FK__ThuCung__MaLoaiT__534D60F1" />
+        <EntityTypeShape EntityType="QLThuCungModel.KhuyenMai" Width="1.5" PointX="0.75" PointY="1" />
+        <EntityTypeShape EntityType="QLThuCungModel.ChiTietHoaDon" Width="1.5" PointX="13.5" PointY="1.75" />
+        <AssociationConnector Association="QLThuCungModel.FK__ChiTietHo__MaDic__339FAB6E" />
+        <AssociationConnector Association="QLThuCungModel.FK__ChiTietHo__MaSan__32AB8735" />
+        <EntityTypeShape EntityType="QLThuCungModel.HoaDon" Width="1.5" PointX="3" PointY="4.5" />
+        <AssociationConnector Association="QLThuCungModel.FK__ChiTietHo__MaHoa__31B762FC" />
+        <AssociationConnector Association="QLThuCungModel.FK__HoaDon__MaChuNuo__70DDC3D8" />
+        <AssociationConnector Association="QLThuCungModel.FK__HoaDon__MaNhanVi__6FE99F9F" />
+        <AssociationConnector Association="QLThuCungModel.FK_HoaDon_KhuyenMai" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
